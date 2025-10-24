@@ -1,0 +1,26 @@
+version: '3.9'
+services:
+  postgres_annisa:
+    image: postgres:15
+    container_name: postgres_annisa
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "22058:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin_annisa:
+    image: dpage/pgadmin4
+    container_name: pgadmin_annisa
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "44058:80"
+    depends_on:
+      - postgres_annisa
+
+volumes:
+  postgres_data:
